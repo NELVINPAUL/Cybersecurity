@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOUR NAME — Cybersecurity Engineer &amp; Penetration Tester</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root{
+    --black:#070707;
+    --black2:#0f0f0f;
+    --panel:#121213;
+    --line:#232324;
+    --white:#eaeaea;
+    --dim:#8a8a8e;
+    --red:#ff1f3d;
+    --red-dim:#7a0f1d;
+    --red-glow: rgba(255,31,61,.35);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:'Space Grotesk', sans-serif;
+    overflow-x:hidden;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  ::selection{background:var(--red); color:#000;}
+
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+
+  /* scanline overlay */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background:repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.018) 0px,
+      rgba(255,255,255,0.018) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events:none;
+    z-index:9999;
+  }
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:500;
+    background:rgba(7,7,7,.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; padding:16px 28px; max-width:1180px; margin:0 auto;}
+  .logo{font-family:'JetBrains Mono', monospace; font-weight:700; font-size:18px; letter-spacing:1px;}
+  .logo span{color:var(--red);}
+  .navlinks{display:flex; gap:30px; font-family:'JetBrains Mono', monospace; font-size:13px; letter-spacing:.5px; text-transform:uppercase;}
+  .navlinks a{position:relative; color:var(--dim); transition:color .2s;}
+  .navlinks a::before{content:"//";color:var(--red); opacity:0; margin-right:4px; transition:opacity .2s;}
+  .navlinks a:hover{color:var(--white);}
+  .navlinks a:hover::before{opacity:1;}
+  .navstatus{display:flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--red);}
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--red); box-shadow:0 0 8px var(--red); animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  .navtoggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .navtoggle span{width:22px; height:2px; background:var(--white);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; align-items:center;
+    position:relative;
+    padding-top:90px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  #matrix{position:absolute; inset:0; opacity:.16; z-index:0;}
+  .hero .wrap{position:relative; z-index:2; display:grid; grid-template-columns:1.15fr .85fr; gap:60px; align-items:center; width:100%;}
+
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:2px; color:var(--red); border:1px solid var(--red-dim); padding:6px 12px; margin-bottom:22px; text-transform:uppercase;}
+  .eyebrow::before{content:"●"; font-size:8px;}
+
+  .hero h1{
+    font-size:clamp(38px, 5.4vw, 66px);
+    line-height:1.03;
+    font-weight:700;
+    letter-spacing:-1px;
+    margin-bottom:22px;
+  }
+  .hero h1 .glitch{
+    color:var(--white);
+    position:relative;
+    display:inline-block;
+  }
+  .hero h1 .accent{color:var(--red);}
+
+  .terminal{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:14.5px;
+    line-height:1.7;
+    margin-bottom:30px;
+    max-width:620px;
+    box-shadow:0 0 40px rgba(255,31,61,.06);
+  }
+  .terminal-bar{display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--line);}
+  .tdot{width:10px; height:10px; border-radius:50%;}
+  .tdot.r{background:#ff5f56;} .tdot.y{background:#ffbd2e;} .tdot.g{background:#27c93f;}
+  .terminal-title{margin-left:8px; color:var(--dim); font-size:12px;}
+  .terminal-body{padding:16px 18px; color:#c9c9c9; min-height:118px;}
+  .terminal-body .prompt{color:var(--red);}
+  .cursor{display:inline-block; width:8px; height:16px; background:var(--red); vertical-align:middle; animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:.5px; text-transform:uppercase;
+    padding:14px 26px; border:1px solid var(--red); color:var(--white); position:relative; overflow:hidden;
+    transition:.25s; cursor:pointer; background:transparent;
+  }
+  .btn.solid{background:var(--red); color:#0a0a0a; font-weight:700; border-color:var(--red);}
+  .btn.solid:hover{background:#ff415a; box-shadow:0 0 22px var(--red-glow);}
+  .btn.ghost:hover{background:var(--red); color:#0a0a0a;}
+
+  /* Hacker avatar */
+  .avatar-wrap{position:relative; display:flex; justify-content:center;}
+  .avatar-frame{
+    width:340px; height:380px; position:relative;
+  }
+  .avatar-frame svg{width:100%; height:100%;}
+  .scan-ring{
+    position:absolute; inset:-14px; border:1px dashed var(--red-dim); border-radius:16px; pointer-events:none;
+  }
+  .avatar-tag{
+    position:absolute; bottom:-14px; left:50%; transform:translateX(-50%);
+    background:var(--red); color:#0a0a0a; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700;
+    padding:6px 14px; letter-spacing:1px; white-space:nowrap;
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:110px 0; border-bottom:1px solid var(--line); position:relative;}
+  .kicker{font-family:'JetBrains Mono',monospace; color:var(--red); font-size:12px; letter-spacing:3px; text-transform:uppercase; margin-bottom:12px;}
+  .kicker::before{content:"root@portfolio:~$ ";}
+  h2{font-size:clamp(28px,3.6vw,44px); font-weight:700; letter-spacing:-.5px; margin-bottom:16px;}
+  .lede{color:var(--dim); max-width:620px; font-size:16px; margin-bottom:56px;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;}
+  .about-grid p{color:#c7c7c7; line-height:1.85; font-size:16px; margin-bottom:18px;}
+  .about-grid strong{color:var(--red); font-weight:700;}
+  .stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line);}
+  .stat{background:var(--black2); padding:26px 22px;}
+  .stat .num{font-family:'JetBrains Mono',monospace; font-size:34px; font-weight:700; color:var(--red);}
+  .stat .label{font-size:12px; color:var(--dim); text-transform:uppercase; letter-spacing:1px; margin-top:4px;}
+  .infolist{margin-top:26px; font-family:'JetBrains Mono',monospace; font-size:13.5px; color:var(--dim);}
+  .infolist li{display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line);}
+  .infolist li span:last-child{color:var(--white);}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px 48px;}
+  .skillbar{margin-bottom:26px;}
+  .skillbar .top{display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:13px; margin-bottom:8px;}
+  .skillbar .top span:last-child{color:var(--red);}
+  .track{height:7px; background:var(--panel); border:1px solid var(--line); position:relative; overflow:hidden;}
+  .fill{height:100%; background:linear-gradient(90deg,var(--red-dim),var(--red)); width:0; transition:width 1.4s cubic-bezier(.2,.7,.2,1); box-shadow:0 0 10px var(--red-glow);}
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:26px;}
+  .proj-card{
+    background:var(--panel); border:1px solid var(--line); padding:0; position:relative; transition:.25s;
+    display:flex; flex-direction:column;
+  }
+  .proj-card:hover{border-color:var(--red-dim); transform:translateY(-4px);}
+  .proj-head{display:flex; align-items:center; gap:8px; padding:12px 16px; border-bottom:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--dim);}
+  .proj-head .tdot{width:8px; height:8px;}
+  .proj-body{padding:24px 22px 26px;}
+  .proj-tag{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--red); text-transform:uppercase; letter-spacing:1px; margin-bottom:10px; display:block;}
+  .proj-card h3{font-size:21px; margin-bottom:10px;}
+  .proj-card p{color:var(--dim); font-size:14.5px; line-height:1.65; margin-bottom:18px;}
+  .proj-links{display:flex; gap:16px; font-family:'JetBrains Mono',monospace; font-size:12.5px;}
+  .proj-links a{color:var(--white); border-bottom:1px solid var(--red); padding-bottom:2px;}
+  .proj-links a:hover{color:var(--red);}
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{position:relative; padding-left:34px; border-left:1px solid var(--line);}
+  .titem{position:relative; padding-bottom:46px;}
+  .titem:last-child{padding-bottom:0;}
+  .titem::before{content:""; position:absolute; left:-40px; top:4px; width:12px; height:12px; background:var(--black); border:2px solid var(--red); border-radius:50%; box-shadow:0 0 10px var(--red-glow);}
+  .titem .date{font-family:'JetBrains Mono',monospace; color:var(--red); font-size:12.5px; letter-spacing:1px; margin-bottom:6px;}
+  .titem h3{font-size:19px; margin-bottom:4px;}
+  .titem .org{color:var(--dim); font-size:13.5px; margin-bottom:10px; font-family:'JetBrains Mono',monospace;}
+  .titem p{color:#c2c2c2; font-size:14.5px; line-height:1.7; max-width:640px;}
+
+  /* ---------- SERVICES ---------- */
+  .svc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .svc{background:var(--black2); padding:32px 26px; transition:.25s;}
+  .svc:hover{background:var(--panel);}
+  .svc .idx{font-family:'JetBrains Mono',monospace; color:var(--red-dim); font-size:12px; margin-bottom:16px;}
+  .svc h3{font-size:18px; margin-bottom:10px;}
+  .svc p{color:var(--dim); font-size:14px; line-height:1.65;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  .contact-list{display:flex; flex-direction:column; gap:14px;}
+  .contact-item{
+    display:flex; align-items:center; gap:16px; padding:18px 20px; border:1px solid var(--line); background:var(--panel);
+    transition:.2s;
+  }
+  .contact-item:hover{border-color:var(--red);}
+  .contact-item .ic{width:38px; height:38px; border:1px solid var(--red-dim); display:flex; align-items:center; justify-content:center; color:var(--red); font-family:'JetBrains Mono',monospace; font-size:13px; flex-shrink:0;}
+  .contact-item .txt .label{font-size:11px; color:var(--dim); text-transform:uppercase; letter-spacing:1px; font-family:'JetBrains Mono',monospace;}
+  .contact-item .txt .val{font-size:15px; margin-top:2px;}
+
+  form{display:flex; flex-direction:column; gap:14px;}
+  .field{display:flex; flex-direction:column; gap:8px;}
+  .field label{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--dim); text-transform:uppercase; letter-spacing:1px;}
+  .field input, .field textarea{
+    background:var(--panel); border:1px solid var(--line); color:var(--white); padding:13px 14px; font-family:'Space Grotesk',sans-serif; font-size:14.5px;
+  }
+  .field input:focus, .field textarea:focus{outline:none; border-color:var(--red);}
+  .field textarea{resize:vertical; min-height:110px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:50px 0 30px; text-align:center;}
+  footer .logo{justify-content:center; display:flex; margin-bottom:14px;}
+  footer p{color:var(--dim); font-family:'JetBrains Mono',monospace; font-size:12.5px;}
+  footer p span{color:var(--red);}
+
+  @media(max-width:900px){
+    .hero .wrap{grid-template-columns:1fr; gap:44px;}
+    .avatar-wrap{order:-1;}
+    .about-grid, .contact-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr;}
+    .proj-grid{grid-template-columns:1fr;}
+    .svc-grid{grid-template-columns:1fr;}
+    .navlinks{position:fixed; top:64px; left:0; right:0; bottom:0; background:var(--black); flex-direction:column; padding:40px 28px; gap:24px; transform:translateX(100%); transition:.3s; font-size:16px;}
+    .navlinks.open{transform:translateX(0);}
+    .navtoggle{display:flex;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">root<span>@</span>you</div>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="navstatus mono"><span class="dot"></span> AVAILABLE</div>
+    <button class="navtoggle" id="navtoggle"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <canvas id="matrix"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow mono">Nairobi, Kenya · Open to work</div>
+      <h1>Breaking systems <span class="accent">before</span><br>attackers <span class="glitch" id="glitchText">do.</span></h1>
+
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
+          <span class="terminal-title">whoami.sh</span>
+        </div>
+        <div class="terminal-body" id="typedTerminal"></div>
+      </div>
+
+      <div class="hero-ctas">
+        <a href="#projects" class="btn solid">View My Work</a>
+        <a href="#contact" class="btn ghost">Hire Me</a>
+      </div>
+    </div>
+
+    <div class="avatar-wrap">
+      <div class="avatar-frame">
+        <div class="scan-ring"></div>
+        <svg viewBox="0 0 340 380" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="38%" r="60%">
+              <stop offset="0%" stop-color="#ff1f3d" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#ff1f3d" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="hoodie" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1b1b1d"/>
+              <stop offset="100%" stop-color="#0a0a0b"/>
+            </linearGradient>
+          </defs>
+          <rect width="340" height="380" fill="#0b0b0c"/>
+          <circle cx="170" cy="150" r="150" fill="url(#glow)"/>
+          <!-- grid lines -->
+          <g stroke="#1c1c1e" stroke-width="1">
+            <line x1="0" y1="95" x2="340" y2="95"/>
+            <line x1="0" y1="190" x2="340" y2="190"/>
+            <line x1="0" y1="285" x2="340" y2="285"/>
+            <line x1="85" y1="0" x2="85" y2="380"/>
+            <line x1="170" y1="0" x2="170" y2="380"/>
+            <line x1="255" y1="0" x2="255" y2="380"/>
+          </g>
+          <!-- shoulders / hoodie body -->
+          <path d="M50 380 C50 270 95 235 170 235 C245 235 290 270 290 380 Z" fill="url(#hoodie)" stroke="#2a2a2c" stroke-width="1.5"/>
+          <!-- hood -->
+          <path d="M95 205 C95 130 125 90 170 90 C215 90 245 130 245 205 C245 240 215 258 170 258 C125 258 95 240 95 205 Z" fill="#141416" stroke="#2c2c2f" stroke-width="1.5"/>
+          <!-- hood opening shadow / face area -->
+          <path d="M118 200 C118 150 140 118 170 118 C200 118 222 150 222 200 C222 232 198 246 170 246 C142 246 118 232 118 200 Z" fill="#050506"/>
+          <!-- face glow visor -->
+          <rect x="132" y="176" width="76" height="18" rx="4" fill="#ff1f3d" opacity="0.9">
+            <animate attributeName="opacity" values="0.9;0.5;0.9" dur="2.4s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="132" y="176" width="76" height="18" rx="4" fill="none" stroke="#ff5a70" stroke-width="1"/>
+          <!-- hood strings -->
+          <line x1="150" y1="248" x2="146" y2="290" stroke="#3a3a3d" stroke-width="3" stroke-linecap="round"/>
+          <line x1="190" y1="248" x2="194" y2="290" stroke="#3a3a3d" stroke-width="3" stroke-linecap="round"/>
+          <!-- hood top ridge highlight -->
+          <path d="M100 205 C100 132 130 95 170 95 C210 95 240 132 240 205" fill="none" stroke="#3a3a3d" stroke-width="1"/>
+          <!-- binary code drips -->
+          <g class="mono" font-family="JetBrains Mono, monospace" font-size="10" fill="#ff1f3d" opacity="0.55">
+            <text x="30" y="60">01001</text>
+            <text x="270" y="80">10110</text>
+            <text x="15" y="330">11010</text>
+            <text x="275" y="350">00111</text>
+          </g>
+        </svg>
+      </div>
+      <div class="avatar-tag mono">STATUS: ROOT ACCESS</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="kicker">./about_me</div>
+    <h2>Who I Am</h2>
+    <p class="lede">Offensive security mindset, defensive discipline.</p>
+
+    <div class="about-grid">
+      <div>
+        <p>I'm a <strong>Cybersecurity Engineer &amp; Penetration Tester</strong> based in <strong>Nairobi, Kenya</strong>, with <strong>4+ years</strong> of hands-on experience finding and fixing the vulnerabilities attackers look for first.</p>
+        <p>My work spans <strong>network penetration testing</strong>, <strong>web application security</strong>, and <strong>SIEM-driven threat monitoring</strong> — going beyond scanners to think like an attacker while building defenses that hold.</p>
+        <p>I stay sharp through CTFs, hands-on labs, and constant reps with the same tools real red teams and blue teams run every day — from Nmap and Burp Suite to Termux on the go.</p>
+
+        <ul class="infolist">
+          <li><span>Location</span><span>Nairobi, Kenya</span></li>
+          <li><span>Phone</span><span>0740 572 617</span></li>
+          <li><span>Experience</span><span>4+ Years</span></li>
+          <li><span>Status</span><span style="color:var(--red)">Available Today</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="stat-grid">
+          <div class="stat"><div class="num">4+</div><div class="label">Years Experience</div></div>
+          <div class="stat"><div class="num">10+</div><div class="label">Engagements Done</div></div>
+          <div class="stat"><div class="num">12+</div><div class="label">Tools Mastered</div></div>
+          <div class="stat"><div class="num">2</div><div class="label">Specialties</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="kicker">./skills --list</div>
+    <h2>Tools of the Trade</h2>
+    <p class="lede">The core stack I run for recon, exploitation, and monitoring.</p>
+
+    <div class="skills-grid" id="skillsGrid">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="kicker">./projects --scan</div>
+    <h2>Featured Projects</h2>
+    <p class="lede">Hands-on builds — replace the links below with your own repos.</p>
+
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-head"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span> keylogger.py</div>
+        <div class="proj-body">
+          <span class="proj-tag">Python · Endpoint Security Research</span>
+          <h3>Keylogger — Endpoint Monitoring Study</h3>
+          <p>A Python-based keystroke logging tool built to study endpoint monitoring techniques and attacker tradecraft, used to inform better detection rules and defensive controls.</p>
+          <div class="proj-links">
+            <a href="https://nelvinpaul.github.io/KeyloggerOriginal/" target="_blank">Live Demo</a>
+            <a href="#contact">Case Study</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span> pwaudit.py</div>
+        <div class="proj-body">
+          <span class="proj-tag">Python · Credential Security</span>
+          <h3>Password Audit Tool</h3>
+          <p>A tool that checks password strength and hygiene against common cracking patterns, flagging weak, reused, or breached credentials before attackers find them.</p>
+          <div class="proj-links">
+            <a href="https://nelvinpaul.github.io/passwordaudittool/" target="_blank">Live Demo</a>
+            <a href="#contact">Case Study</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span> pwmanager.py</div>
+        <div class="proj-body">
+          <span class="proj-tag">Python · Encryption</span>
+          <h3>Password Manager</h3>
+          <p>A secure, encrypted password manager built to safely generate, store, and retrieve credentials — putting good password hygiene into practice, not just preaching it.</p>
+          <div class="proj-links">
+            <a href="https://nelvinpaul.github.io/passwordmanager/" target="_blank">Live Demo</a>
+            <a href="#contact">Case Study</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span> siem_dash.yml</div>
+        <div class="proj-body">
+          <span class="proj-tag">SIEM · Detection Engineering</span>
+          <h3>SIEM Threat Detection Dashboard</h3>
+          <p>Custom log correlation rules and alerting dashboards built to flag brute-force attempts, lateral movement, and anomalous traffic in near real time.</p>
+          <div class="proj-links">
+            <a href="https://github.com/nelvinpaul" target="_blank">Code</a>
+            <a href="#contact">Case Study</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="kicker">./experience --log</div>
+    <h2>My Experience</h2>
+    <p class="lede">Four years of testing, breaking, and hardening — the journey so far.</p>
+
+    <div class="timeline">
+      <div class="titem">
+        <div class="date mono">2023 — Present</div>
+        <h3>Cybersecurity Engineer &amp; Penetration Tester</h3>
+        <div class="org">Freelance · Nairobi, Kenya</div>
+        <p>Conducting network and web application penetration tests, vulnerability assessments, and SIEM-based threat monitoring for clients — covering recon, exploitation, and reporting end to end.</p>
+      </div>
+      <div class="titem">
+        <div class="date mono">2022 — 2023</div>
+        <h3>Security Analyst (Project-Based)</h3>
+        <div class="org">Freelance Engagements</div>
+        <p>Ran vulnerability scans and log analysis for small business clients, hardened exposed services, and built repeatable reporting workflows using Nmap, Burp Suite, and open-source SIEM tools.</p>
+      </div>
+      <div class="titem">
+        <div class="date mono">2021 — 2022</div>
+        <h3>Junior Security Learner</h3>
+        <div class="org">Self-Directed &amp; CTF Practice</div>
+        <p>Built foundations in Linux, networking, and Python while training on CTFs and home labs — Nmap, Wireshark, and Termux on mobile for on-the-go recon practice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="kicker">./services --offer</div>
+    <h2>What I Offer</h2>
+    <p class="lede">End-to-end offensive and defensive security work.</p>
+
+    <div class="svc-grid">
+      <div class="svc"><div class="idx mono">01</div><h3>Penetration Testing</h3><p>Network, web app, and infrastructure testing to find exploitable weaknesses before attackers do.</p></div>
+      <div class="svc"><div class="idx mono">02</div><h3>Vulnerability Assessment</h3><p>Systematic scanning and manual verification to prioritize real risk over noise.</p></div>
+      <div class="svc"><div class="idx mono">03</div><h3>SIEM &amp; Threat Monitoring</h3><p>Log correlation, alert tuning, and detection rules that catch attacks in real time.</p></div>
+      <div class="svc"><div class="idx mono">04</div><h3>Incident Response</h3><p>Rapid triage, containment, and root-cause analysis when something goes wrong.</p></div>
+      <div class="svc"><div class="idx mono">05</div><h3>Security Hardening</h3><p>Configuration reviews and lockdowns for servers, networks, and cloud environments.</p></div>
+      <div class="svc"><div class="idx mono">06</div><h3>Security Awareness</h3><p>Practical training so your team stops being the easiest way in.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="kicker">./contact --init</div>
+    <h2>Let's Work Together</h2>
+    <p class="lede">Have an engagement in mind? I'm available today.</p>
+
+    <div class="contact-grid">
+      <div class="contact-list">
+        <div class="contact-item">
+          <div class="ic">TEL</div>
+          <div class="txt"><div class="label">Phone</div><div class="val">0740 572 617</div></div>
+        </div>
+        <div class="contact-item">
+          <a href="https://nelvinpaul.github.io/portfolio" target="_blank" style="display:flex; align-items:center; gap:16px; width:100%;">
+            <div class="ic">GH</div>
+            <div class="txt"><div class="label">GitHub</div><div class="val">nelvinpaul.github.io/portfolio</div></div>
+          </a>
+        </div>
+        <div class="contact-item">
+          <div class="ic">LOC</div>
+          <div class="txt"><div class="label">Location</div><div class="val">Nairobi, Kenya</div></div>
+        </div>
+      </div>
+
+      <form onsubmit="event.preventDefault(); alert('Wire this form up to your email service — mailto, Formspree, etc.');">
+        <div class="field"><label>Name</label><input type="text" placeholder="Your name" required></div>
+        <div class="field"><label>Email</label><input type="email" placeholder="you@company.com" required></div>
+        <div class="field"><label>Subject</label><input type="text" placeholder="Project inquiry"></div>
+        <div class="field"><label>Message</label><textarea placeholder="Tell me about the engagement..." required></textarea></div>
+        <button type="submit" class="btn solid" style="margin-top:6px;">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">root<span>@</span>you</div>
+    <p>© 2026 YOUR NAME. All rights reserved. <span>|</span> Built for offense &amp; defense.</p>
+  </div>
+</footer>
+
+<script>
+  // mobile nav toggle
+  const navtoggle = document.getElementById('navtoggle');
+  const navlinks = document.getElementById('navlinks');
+  navtoggle.addEventListener('click', () => navlinks.classList.toggle('open'));
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlinks.classList.remove('open')));
+
+  // terminal typing effect
+  const lines = [
+    "> whoami",
+    "cybersecurity_engineer && penetration_tester",
+    "> location",
+    "Nairobi, Kenya",
+    "> experience",
+    "4+ years",
+    "> access_level",
+    "root"
+  ];
+  const termEl = document.getElementById('typedTerminal');
+  let li = 0, ci = 0;
+  function typeLine(){
+    if(li >= lines.length){
+      termEl.innerHTML += '<br><span class="prompt">$</span> <span class="cursor"></span>';
+      return;
+    }
+    const line = lines[li];
+    const isPrompt = line.startsWith('>');
+    if(ci === 0){
+      termEl.innerHTML += (isPrompt ? '<span class="prompt">' : '') ;
+    }
+    if(ci < line.length){
+      termEl.innerHTML = termEl.innerHTML.replace(/<span class="cursor"><\/span>$/,'');
+      termEl.innerHTML += line[ci];
+      ci++;
+      setTimeout(typeLine, isPrompt ? 28 : 18);
+    } else {
+      termEl.innerHTML += (isPrompt ? '</span>' : '') + '<br>';
+      li++; ci = 0;
+      setTimeout(typeLine, 250);
+    }
+  }
+  typeLine();
+
+  // skill bars
+  const skills = [
+    {name:"Nmap", level:92},
+    {name:"Burp Suite", level:88},
+    {name:"Python", level:85},
+    {name:"SIEM (Splunk / ELK)", level:83},
+    {name:"Metasploit", level:80},
+    {name:"Wireshark", level:86},
+    {name:"Linux (Kali / Parrot)", level:90},
+    {name:"Termux", level:87},
+    {name:"John the Ripper / Hashcat", level:78},
+    {name:"OWASP ZAP", level:76},
+    {name:"SQLmap", level:80},
+    {name:"Bash Scripting", level:82},
+  ];
+  const grid = document.getElementById('skillsGrid');
+  skills.forEach(s => {
+    const div = document.createElement('div');
+    div.className = 'skillbar';
+    div.innerHTML = `
+      <div class="top mono"><span>${s.name}</span><span>${s.level}%</span></div>
+      <div class="track"><div class="fill" data-level="${s.level}"></div></div>
+    `;
+    grid.appendChild(div);
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        document.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.level + '%');
+        observer.disconnect();
+      }
+    });
+  }, {threshold:0.2});
+  observer.observe(document.getElementById('skills'));
+
+  // matrix rain background in hero
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
+  function resize(){
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  const chars = "01アイウエオカキクケコ$#@%&";
+  const fontSize = 15;
+  let columns, drops;
+  function initDrops(){
+    columns = Math.floor(canvas.width / fontSize);
+    drops = Array(columns).fill(1);
+  }
+  initDrops();
+  window.addEventListener('resize', initDrops);
+  function drawMatrix(){
+    ctx.fillStyle = 'rgba(7,7,7,0.08)';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = '#ff1f3d';
+    ctx.font = fontSize + 'px monospace';
+    for(let i=0; i<drops.length; i++){
+      const text = chars[Math.floor(Math.random()*chars.length)];
+      ctx.fillText(text, i*fontSize, drops[i]*fontSize);
+      if(drops[i]*fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+  }
+  setInterval(drawMatrix, 55);
+</script>
+
+</body>
+</html>
